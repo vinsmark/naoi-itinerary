@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
-        /* ===== BASE ===== */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -45,7 +44,6 @@
             margin: auto;
         }
 
-        /* HERO */
         .hero {
             margin-bottom: 28px;
         }
@@ -80,7 +78,6 @@
             font-size: 15px;
         }
 
-        /* CONTROLS */
         .controls {
             background: var(--card);
             border: 1px solid var(--border);
@@ -127,7 +124,6 @@
             font-weight: 700;
         }
 
-        /* FORM BLOCK */
         .form-block {
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -149,7 +145,6 @@
             color: var(--text);
         }
 
-        /* FIELDS GRID */
         .itin-fields {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -184,7 +179,6 @@
             background: #fff;
         }
 
-        /* ROWS TABLE */
         .itin-table-wrap {
             overflow-x: auto;
             border: 1px solid var(--border);
@@ -242,7 +236,6 @@
             color: var(--muted);
         }
 
-        /* BUTTONS */
         .btn-group {
             margin-top: 18px;
             display: flex;
@@ -321,12 +314,10 @@
             transform: none;
         }
 
-        /* ===== PRINT PREVIEW ===== */
         .print-preview {
             margin-top: 4px;
         }
 
-        /* Each paper = one A4 portrait page, two forms stacked top/bottom */
         .paper {
             background: #fff;
             border: 1px solid #bbb;
@@ -338,7 +329,6 @@
             gap: 14px;
         }
 
-        /* ===== ITINERARY FORM (print output) ===== */
         .itin-form {
             border: 1px solid #000;
             padding: 10px 12px;
@@ -350,7 +340,6 @@
             flex-direction: column;
         }
 
-        /* Header */
         .itin-hdr {
             display: flex;
             justify-content: space-between;
@@ -390,7 +379,6 @@
             flex: 1;
         }
 
-        /* Info rows */
         .itin-info {
             margin-bottom: 10px;
             font-size: 10px;
@@ -417,7 +405,6 @@
             padding: 0 4px;
         }
 
-        /* Main table */
         .itin-tbl {
             width: 100%;
             border-collapse: collapse;
@@ -442,7 +429,6 @@
             height: 34px;
         }
 
-        /* Footer rows */
         .itin-footer-lbl td {
             font-weight: bold;
             height: 24px;
@@ -476,14 +462,12 @@
             font-size: 8.5px;
         }
 
-        /* Divider between two forms on same paper */
         .form-divider {
             border: none;
             border-top: 1px dashed #ccc;
             margin: 0;
         }
 
-        /* ===== RESPONSIVE ===== */
         @media(max-width:768px) {
             body {
                 padding: 14px;
@@ -499,7 +483,26 @@
             }
         }
 
-        /* ===== PRINT ===== */
+        .back-link {
+            width: 100%;
+            max-width: 760px;
+            margin-bottom: 20px;
+        }
+
+        .back-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .back-link a:hover {
+            color: var(--text);
+        }
+
         @media print {
             body {
                 background: #fff;
@@ -553,14 +556,18 @@
 <body>
     <div class="wrapper">
 
-        <!-- HERO -->
         <div class="hero">
             <div class="hero-badge"><i class="fas fa-route"></i> Internal Utility Tool</div>
+            <div class="back-link">
+                <a href="https://vinsmark.github.io/vinstools/">
+                    <i class="fas fa-arrow-left"></i>
+                    vinstools
+                </a>
+            </div>
             <h1>Itinerary Form Generator</h1>
             <p>Fill in each form's details below, then generate and print — two forms per page, landscape.</p>
         </div>
 
-        <!-- CONTROLS -->
         <div class="controls">
             <div class="controls-top">
                 <div>
@@ -584,7 +591,6 @@
             </div>
         </div>
 
-        <!-- OUTPUT -->
         <div id="output" class="print-preview"></div>
 
     </div>
@@ -809,7 +815,6 @@
             document.getElementById('output').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Init with one blank form
         window.onload = () => {
             addItinForm({ name: '', job: '', dept: '' });
         };
